@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:prism_ui/context.dart';
 import 'package:prism_ui/hct/hct.dart';
 import 'package:prism_ui/press_region.dart';
+import 'package:prism_ui/shape.dart';
 import 'package:prism_ui/surface.dart';
 
 class NavigationDestination {
@@ -63,9 +64,9 @@ class _Destination extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  // Elliptical selection box at the floating dock's resting lens ratio
-  // (four destinations: 64.83 x 45.06 lens, shown at 0.88 / 0.85 -> 57.05 x 38.3).
-  static const _box = Size(57, 38.3);
+  // Selection box 55 x 38, drawn with the floating dock lens's own shape
+  // (AppShape.full, a rounded superellipse that reads as a rounded rectangle).
+  static const _box = Size(55, 38);
   static const _iconSize = 28.0;
   static const _motion = Duration(milliseconds: 300);
 
@@ -103,11 +104,9 @@ class _Destination extends StatelessWidget {
                     child: Transform.scale(
                       scale: 0.85 + 0.15 * t,
                       child: DecoratedBox(
-                        decoration: BoxDecoration(
+                        decoration: ShapeDecoration(
                           color: boxColor,
-                          borderRadius: BorderRadius.all(
-                            Radius.elliptical(_box.width / 2, _box.height / 2),
-                          ),
+                          shape: AppShape.full,
                         ),
                         child: const SizedBox.expand(),
                       ),
