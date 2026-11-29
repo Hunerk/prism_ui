@@ -24,7 +24,7 @@ class NavigationBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
 
-  static const _height = 48.0;
+  static const _height = 46.0;
 
   @override
   Widget build(BuildContext context) {
@@ -62,10 +62,10 @@ class _Destination extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  // Ring: 1 dp clear of the icon, 3 dp thick -> 28 + 2 * (1 + 3) = 36 dp.
+  // Ring: 1.5 dp clear of the icon, 3.5 dp thick -> 28 + 2 * (1.5 + 3.5) = 38 dp.
   static const _iconSize = 28.0;
-  static const _ringGap = 1.0;
-  static const _ringWidth = 3.0;
+  static const _ringGap = 1.5;
+  static const _ringWidth = 3.5;
   static const _ring = _iconSize + 2 * (_ringGap + _ringWidth);
   static const _motion = Duration(milliseconds: 300);
 
