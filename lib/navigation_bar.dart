@@ -62,10 +62,10 @@ class _Destination extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  // Ring: 1 dp clear of the icon, 2 dp thick -> 28 + 2 * (1 + 2) = 34 dp.
+  // Ring: 1 dp clear of the icon, 3 dp thick -> 28 + 2 * (1 + 3) = 36 dp.
   static const _iconSize = 28.0;
   static const _ringGap = 1.0;
-  static const _ringWidth = 2.0;
+  static const _ringWidth = 3.0;
   static const _ring = _iconSize + 2 * (_ringGap + _ringWidth);
   static const _motion = Duration(milliseconds: 300);
 
