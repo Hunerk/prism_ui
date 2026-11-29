@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/context.dart';
+import 'package:prism_ui/hct/hct.dart';
 import 'package:prism_ui/press_region.dart';
 import 'package:prism_ui/surface.dart';
 
@@ -62,16 +63,25 @@ class _Destination extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  // Ring: 1.5 dp clear of the icon, 3.5 dp thick -> 28 + 2 * (1.5 + 3.5) = 38 dp.
+  // Ring: 1.5 dp clear of the icon, 2.5 dp thick -> 28 + 2 * (1.5 + 2.5) = 36 dp.
   static const _iconSize = 28.0;
   static const _ringGap = 1.5;
-  static const _ringWidth = 3.5;
+  static const _ringWidth = 2.5;
   static const _ring = _iconSize + 2 * (_ringGap + _ringWidth);
   static const _motion = Duration(milliseconds: 300);
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
+    // Same light blue as the original selection box (the floating dock lens).
+    final secondary = Hct.fromInt(colorScheme.secondary.toARGB32());
+    final ringColor = Color(
+      Hct.from(
+        secondary.hue,
+        secondary.chroma,
+        colorScheme.brightness == Brightness.dark ? 4.0 : 90.0,
+      ).toInt(),
+    ).withValues(alpha: 0.85);
     return Semantics(
       button: true,
       selected: selected,
@@ -97,7 +107,7 @@ class _Destination extends StatelessWidget {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: colorScheme.onSurface,
+                            color: ringColor,
                             width: _ringWidth,
                           ),
                         ),
