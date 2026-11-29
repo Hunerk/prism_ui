@@ -62,9 +62,11 @@ class _Destination extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  static const _box = Size(36, 37);
-  static const _radius = 9.0;
+  // Ring: 1 dp clear of the icon, 2 dp thick -> 28 + 2 * (1 + 2) = 34 dp.
   static const _iconSize = 28.0;
+  static const _ringGap = 1.0;
+  static const _ringWidth = 2.0;
+  static const _ring = _iconSize + 2 * (_ringGap + _ringWidth);
   static const _motion = Duration(milliseconds: 300);
 
   @override
@@ -79,7 +81,7 @@ class _Destination extends StatelessWidget {
         onTap: onTap,
         child: Center(
           child: SizedBox.fromSize(
-            size: _box,
+            size: const Size.square(_ring),
             child: Stack(
               alignment: Alignment.center,
               children: [
@@ -93,8 +95,11 @@ class _Destination extends StatelessWidget {
                       scale: 0.85 + 0.15 * t,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: colorScheme.onSurface,
-                          borderRadius: BorderRadius.circular(_radius),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: colorScheme.onSurface,
+                            width: _ringWidth,
+                          ),
                         ),
                         child: const SizedBox.expand(),
                       ),
@@ -104,7 +109,7 @@ class _Destination extends StatelessWidget {
                 IconTheme.merge(
                   data: IconThemeData(
                     size: _iconSize,
-                    color: selected ? colorScheme.surface : colorScheme.onSurface,
+                    color: colorScheme.onSurface,
                   ),
                   child: destination.icon,
                 ),
