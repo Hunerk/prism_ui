@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/context.dart';
 import 'package:prism_ui/press_region.dart';
+import 'package:prism_ui/shape.dart';
 import 'package:prism_ui/surface.dart';
 import 'package:prism_ui/typography.dart';
 
@@ -29,7 +30,7 @@ class NavigationBar extends StatelessWidget {
   final bool showLabels;
 
   static const _heightWithLabels = 56.0;
-  static const _heightIconOnly = 52.0;
+  static const _heightIconOnly = 56.0;
 
   @override
   Widget build(BuildContext context) {
@@ -71,14 +72,18 @@ class _Destination extends StatelessWidget {
   final bool showLabel;
   final VoidCallback onTap;
 
+  // Original 64 x 26 indicator; the icon-only bar grows it with the icon.
+  static const _indicator = Size(64, 26);
+  static const _indicatorIconOnly = Size(64, 32);
   static const _iconSize = 24.0;
-  static const _iconOnlySize = 27.0;
+  static const _iconOnlySize = 26.0;
   static const _gap = 2.0;
+  static const _motion = Duration(milliseconds: 500);
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    final color = selected ? colorScheme.onSurface : colorScheme.onSurfaceVariant;
+    final floating = SurfaceLevel.floatingOf(colorScheme);
     return Semantics(
       button: true,
       selected: selected,
@@ -90,12 +95,40 @@ class _Destination extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: _gap,
           children: [
-            IconTheme.merge(
-              data: IconThemeData(
-                size: showLabel ? _iconSize : _iconOnlySize,
-                color: color,
+            SizedBox.fromSize(
+              size: showLabel ? _indicator : _indicatorIconOnly,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(end: selected ? 1 : 0),
+                    duration: context.motionDuration(_motion),
+                    curve: Curves.easeInOutCubicEmphasized,
+                    builder: (context, t, _) => Opacity(
+                      opacity: t.clamp(0.0, 1.0),
+                      child: Transform.scale(
+                        scaleX: t,
+                        child: DecoratedBox(
+                          decoration: ShapeDecoration(
+                            color: floating.next.colorOf(colorScheme),
+                            shape: AppShape.full,
+                          ),
+                          child: const SizedBox.expand(),
+                        ),
+                      ),
+                    ),
+                  ),
+                  IconTheme.merge(
+                    data: IconThemeData(
+                      size: showLabel ? _iconSize : _iconOnlySize,
+                      color: selected
+                          ? colorScheme.primary
+                          : colorScheme.onSurfaceVariant,
+                    ),
+                    child: destination.icon,
+                  ),
+                ],
               ),
-              child: destination.icon,
             ),
             if (showLabel)
               Text(
@@ -104,7 +137,11 @@ class _Destination extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyle.caption2
                     .of(context, emphasized: true)
-                    .copyWith(color: color),
+                    .copyWith(
+                      color: selected
+                          ? colorScheme.onSurface
+                          : colorScheme.onSurfaceVariant,
+                    ),
               ),
           ],
         ),
