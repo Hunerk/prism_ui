@@ -65,7 +65,7 @@ class _Destination extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  static const _indicator = Size(45, 28);
+  static const _indicator = Size(45, 30);
   static const _iconSize = 26.75;
   static const _gap = 1.5;
   // Content is anchored to the bar's bottom edge.
