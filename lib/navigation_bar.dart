@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/context.dart';
-import 'package:prism_ui/hct/hct.dart';
 import 'package:prism_ui/press_region.dart';
 import 'package:prism_ui/surface.dart';
 
@@ -73,15 +72,7 @@ class _Destination extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    // Selection box blue (floating dock lens hue), deeper than the lens tint.
-    final secondary = Hct.fromInt(colorScheme.secondary.toARGB32());
-    final ringColor = Color(
-      Hct.from(
-        secondary.hue,
-        secondary.chroma < 36.0 ? 36.0 : secondary.chroma,
-        colorScheme.brightness == Brightness.dark ? 60.0 : 70.0,
-      ).toInt(),
-    );
+    final ringColor = colorScheme.onSurface;
     return Semantics(
       button: true,
       selected: selected,
