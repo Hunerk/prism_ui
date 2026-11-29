@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/context.dart';
 import 'package:prism_ui/press_region.dart';
-import 'package:prism_ui/shape.dart';
 import 'package:prism_ui/surface.dart';
 import 'package:prism_ui/typography.dart';
 
@@ -19,13 +18,18 @@ class NavigationBar extends StatelessWidget {
     required this.destinations,
     required this.selectedIndex,
     required this.onDestinationSelected,
+    this.showLabels = true,
   });
 
   final List<NavigationDestination> destinations;
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
 
-  static const _height = 48.0;
+  /// Icon-only bar when false: no label, larger icon.
+  final bool showLabels;
+
+  static const _heightWithLabels = 56.0;
+  static const _heightIconOnly = 52.0;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +38,7 @@ class NavigationBar extends StatelessWidget {
       color: const Color(0xFFF7F7F7),
       child: SafeArea(
         child: SizedBox(
-          height: _height,
+          height: showLabels ? _heightWithLabels : _heightIconOnly,
           child: Row(
             children: [
               for (final (index, destination) in destinations.indexed)
@@ -42,6 +46,7 @@ class NavigationBar extends StatelessWidget {
                   child: _Destination(
                     destination: destination,
                     selected: index == selectedIndex,
+                    showLabel: showLabels,
                     onTap: () => onDestinationSelected(index),
                   ),
                 ),
@@ -57,80 +62,50 @@ class _Destination extends StatelessWidget {
   const _Destination({
     required this.destination,
     required this.selected,
+    required this.showLabel,
     required this.onTap,
   });
 
   final NavigationDestination destination;
   final bool selected;
+  final bool showLabel;
   final VoidCallback onTap;
 
-  static const _indicator = Size(64, 26);
-  static const _motion = Duration(milliseconds: 500);
+  static const _iconSize = 24.0;
+  static const _iconOnlySize = 27.0;
+  static const _gap = 2.0;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    final floating = SurfaceLevel.floatingOf(colorScheme);
+    final color = selected ? colorScheme.onSurface : colorScheme.onSurfaceVariant;
     return Semantics(
       button: true,
       selected: selected,
       container: true,
+      label: showLabel ? null : destination.label,
       child: PressRegion(
         onTap: onTap,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          spacing: 1,
+          spacing: _gap,
           children: [
-            SizedBox.fromSize(
-              size: _indicator,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  TweenAnimationBuilder<double>(
-                    tween: Tween(end: selected ? 1 : 0),
-                    duration: context.motionDuration(_motion),
-                    curve: Curves.easeInOutCubicEmphasized,
-                    builder: (context, t, _) => Opacity(
-                      opacity: t.clamp(0.0, 1.0),
-                      child: Transform.scale(
-                        scaleX: t,
-                        child: DecoratedBox(
-                          decoration: ShapeDecoration(
-                            color: floating.next.colorOf(colorScheme),
-                            shape: AppShape.full,
-                          ),
-                          child: const SizedBox.expand(),
-                        ),
-                      ),
-                    ),
-                  ),
-                  IconTheme.merge(
-                    data: IconThemeData(
-                      size: 21.6,
-                      color: selected
-                          ? colorScheme.primary
-                          : colorScheme.onSurfaceVariant,
-                    ),
-                    child: destination.icon,
-                  ),
-                ],
+            IconTheme.merge(
+              data: IconThemeData(
+                size: showLabel ? _iconSize : _iconOnlySize,
+                color: color,
               ),
+              child: destination.icon,
             ),
-            Transform.translate(
-              offset: const Offset(0, -2),
-              child: Text(
+            if (showLabel)
+              Text(
                 destination.label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyle.caption1
+                style: AppTextStyle.caption2
                     .of(context, emphasized: true)
-                    .copyWith(
-                      color: selected
-                          ? colorScheme.onSurface
-                          : colorScheme.onSurfaceVariant,
-                    ),
+                    .copyWith(color: color),
               ),
-            ),
           ],
         ),
       ),
