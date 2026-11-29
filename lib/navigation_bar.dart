@@ -73,15 +73,15 @@ class _Destination extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    // Selection box blue (floating dock lens hue), deeper than the lens tint.
+    // Same blue as the floating dock's selected lens: filled box, blue icon.
     final secondary = Hct.fromInt(colorScheme.secondary.toARGB32());
-    final ringColor = Color(
+    final boxColor = Color(
       Hct.from(
         secondary.hue,
-        secondary.chroma < 36.0 ? 36.0 : secondary.chroma,
-        colorScheme.brightness == Brightness.dark ? 60.0 : 70.0,
+        secondary.chroma,
+        colorScheme.brightness == Brightness.dark ? 4.0 : 90.0,
       ).toInt(),
-    );
+    ).withValues(alpha: 0.85);
     return Semantics(
       button: true,
       selected: selected,
@@ -106,10 +106,7 @@ class _Destination extends StatelessWidget {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(
-                            color: ringColor,
-                            width: _ringWidth,
-                          ),
+                          color: boxColor,
                         ),
                         child: const SizedBox.expand(),
                       ),
@@ -119,7 +116,7 @@ class _Destination extends StatelessWidget {
                 IconTheme.merge(
                   data: IconThemeData(
                     size: _iconSize,
-                    color: colorScheme.onSurface,
+                    color: selected ? colorScheme.primary : colorScheme.onSurface,
                   ),
                   child: destination.icon,
                 ),
