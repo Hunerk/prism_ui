@@ -68,6 +68,8 @@ class _Destination extends StatelessWidget {
   static const _indicator = Size(45, 28);
   static const _iconSize = 26.0;
   static const _gap = 1.5;
+  // Content is anchored to the bar's bottom edge: 2.75 dp, as at 50 dp.
+  static const _bottomInset = 2.75;
   static const _motion = Duration(milliseconds: 500);
 
   @override
@@ -88,9 +90,12 @@ class _Destination extends StatelessWidget {
       container: true,
       child: PressRegion(
         onTap: onTap,
-        child: Transform.translate(
-          offset: const Offset(0, 0.5),
-          child: Column(
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: _bottomInset),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: _gap,
           children: [
@@ -143,6 +148,7 @@ class _Destination extends StatelessWidget {
             ),
           ],
         ),
+          ),
         ),
       ),
     );
