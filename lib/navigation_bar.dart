@@ -63,25 +63,23 @@ class _Destination extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  // Ring: 1.5 dp clear of the icon, 2.5 dp thick -> 28 + 2 * (1.5 + 2.5) = 36 dp.
+  // Elliptical selection box: 45 wide x 40 tall.
+  static const _box = Size(45, 40);
   static const _iconSize = 28.0;
-  static const _ringGap = 1.5;
-  static const _ringWidth = 2.5;
-  static const _ring = _iconSize + 2 * (_ringGap + _ringWidth);
   static const _motion = Duration(milliseconds: 300);
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    // Selection box blue (floating dock lens hue), deeper than the lens tint.
+    // Same blue as the floating dock's selected lens: filled box, blue icon.
     final secondary = Hct.fromInt(colorScheme.secondary.toARGB32());
-    final ringColor = Color(
+    final boxColor = Color(
       Hct.from(
         secondary.hue,
-        secondary.chroma < 36.0 ? 36.0 : secondary.chroma,
-        colorScheme.brightness == Brightness.dark ? 60.0 : 70.0,
+        secondary.chroma,
+        colorScheme.brightness == Brightness.dark ? 4.0 : 90.0,
       ).toInt(),
-    );
+    ).withValues(alpha: 0.85);
     return Semantics(
       button: true,
       selected: selected,
@@ -91,7 +89,7 @@ class _Destination extends StatelessWidget {
         onTap: onTap,
         child: Center(
           child: SizedBox.fromSize(
-            size: const Size.square(_ring),
+            size: _box,
             child: Stack(
               alignment: Alignment.center,
               children: [
@@ -105,10 +103,9 @@ class _Destination extends StatelessWidget {
                       scale: 0.85 + 0.15 * t,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: ringColor,
-                            width: _ringWidth,
+                          color: boxColor,
+                          borderRadius: BorderRadius.all(
+                            Radius.elliptical(_box.width / 2, _box.height / 2),
                           ),
                         ),
                         child: const SizedBox.expand(),
@@ -119,7 +116,7 @@ class _Destination extends StatelessWidget {
                 IconTheme.merge(
                   data: IconThemeData(
                     size: _iconSize,
-                    color: colorScheme.onSurface,
+                    color: selected ? colorScheme.primary : colorScheme.onSurface,
                   ),
                   child: destination.icon,
                 ),
