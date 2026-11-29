@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/context.dart';
+import 'package:prism_ui/hct/hct.dart';
 import 'package:prism_ui/press_region.dart';
 import 'package:prism_ui/shape.dart';
 import 'package:prism_ui/surface.dart';
@@ -25,7 +26,7 @@ class NavigationBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
 
-  static const _height = 50.0;
+  static const _height = 49.0;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +73,15 @@ class _Destination extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    final floating = SurfaceLevel.floatingOf(colorScheme);
+    // Same light platter as the floating dock's selected lens.
+    final secondary = Hct.fromInt(colorScheme.secondary.toARGB32());
+    final platter = Color(
+      Hct.from(
+        secondary.hue,
+        secondary.chroma,
+        colorScheme.brightness == Brightness.dark ? 4.0 : 90.0,
+      ).toInt(),
+    ).withValues(alpha: 0.85);
     return Semantics(
       button: true,
       selected: selected,
@@ -80,7 +89,7 @@ class _Destination extends StatelessWidget {
       child: PressRegion(
         onTap: onTap,
         child: Transform.translate(
-          offset: const Offset(0, 1),
+          offset: const Offset(0, 0.5),
           child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: _gap,
@@ -100,7 +109,7 @@ class _Destination extends StatelessWidget {
                         scaleX: t,
                         child: DecoratedBox(
                           decoration: ShapeDecoration(
-                            color: floating.next.colorOf(colorScheme),
+                            color: platter,
                             shape: AppShape.full,
                           ),
                           child: const SizedBox.expand(),

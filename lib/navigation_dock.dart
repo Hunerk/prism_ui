@@ -22,7 +22,7 @@ import 'package:flutter/widgets.dart';
 
 import 'liquid_glass.dart';
 
-const double _barHeight = 52.5;
+const double _barHeight = 52.0;
 const double _barPadding = 3.72;
 const double _edgeMargin = 12;
 const double _shadowRoom = 8;
