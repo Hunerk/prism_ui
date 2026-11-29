@@ -25,7 +25,7 @@ class NavigationBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
 
-  static const _height = 48.0;
+  static const _height = 50.0;
 
   @override
   Widget build(BuildContext context) {
@@ -64,8 +64,8 @@ class _Destination extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  static const _indicator = Size(50, 28);
-  static const _iconSize = 24.0;
+  static const _indicator = Size(45, 28);
+  static const _iconSize = 26.0;
   static const _gap = 1.5;
   static const _motion = Duration(milliseconds: 500);
 
@@ -79,7 +79,9 @@ class _Destination extends StatelessWidget {
       container: true,
       child: PressRegion(
         onTap: onTap,
-        child: Column(
+        child: Transform.translate(
+          offset: const Offset(0, 1),
+          child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: _gap,
           children: [
@@ -131,6 +133,7 @@ class _Destination extends StatelessWidget {
                   ),
             ),
           ],
+        ),
         ),
       ),
     );
