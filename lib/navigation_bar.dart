@@ -19,18 +19,13 @@ class NavigationBar extends StatelessWidget {
     required this.destinations,
     required this.selectedIndex,
     required this.onDestinationSelected,
-    this.showLabels = true,
   });
 
   final List<NavigationDestination> destinations;
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
 
-  /// Icon-only bar when false: no label, larger icon.
-  final bool showLabels;
-
-  static const _heightWithLabels = 56.0;
-  static const _heightIconOnly = 56.0;
+  static const _height = 48.0;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +34,7 @@ class NavigationBar extends StatelessWidget {
       color: const Color(0xFFF7F7F7),
       child: SafeArea(
         child: SizedBox(
-          height: showLabels ? _heightWithLabels : _heightIconOnly,
+          height: _height,
           child: Row(
             children: [
               for (final (index, destination) in destinations.indexed)
@@ -47,7 +42,6 @@ class NavigationBar extends StatelessWidget {
                   child: _Destination(
                     destination: destination,
                     selected: index == selectedIndex,
-                    showLabel: showLabels,
                     onTap: () => onDestinationSelected(index),
                   ),
                 ),
@@ -63,20 +57,15 @@ class _Destination extends StatelessWidget {
   const _Destination({
     required this.destination,
     required this.selected,
-    required this.showLabel,
     required this.onTap,
   });
 
   final NavigationDestination destination;
   final bool selected;
-  final bool showLabel;
   final VoidCallback onTap;
 
-  // Original 64 x 26 indicator; the icon-only bar grows it with the icon.
-  static const _indicator = Size(64, 26);
-  static const _indicatorIconOnly = Size(64, 32);
-  static const _iconSize = 24.0;
-  static const _iconOnlySize = 26.0;
+  static const _indicator = Size(64, 28);
+  static const _iconSize = 22.0;
   static const _gap = 2.0;
   static const _motion = Duration(milliseconds: 500);
 
@@ -88,7 +77,6 @@ class _Destination extends StatelessWidget {
       button: true,
       selected: selected,
       container: true,
-      label: showLabel ? null : destination.label,
       child: PressRegion(
         onTap: onTap,
         child: Column(
@@ -96,7 +84,7 @@ class _Destination extends StatelessWidget {
           spacing: _gap,
           children: [
             SizedBox.fromSize(
-              size: showLabel ? _indicator : _indicatorIconOnly,
+              size: _indicator,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
@@ -120,7 +108,7 @@ class _Destination extends StatelessWidget {
                   ),
                   IconTheme.merge(
                     data: IconThemeData(
-                      size: showLabel ? _iconSize : _iconOnlySize,
+                      size: _iconSize,
                       color: selected
                           ? colorScheme.primary
                           : colorScheme.onSurfaceVariant,
@@ -130,19 +118,18 @@ class _Destination extends StatelessWidget {
                 ],
               ),
             ),
-            if (showLabel)
-              Text(
-                destination.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyle.caption2
-                    .of(context, emphasized: true)
-                    .copyWith(
-                      color: selected
-                          ? colorScheme.onSurface
-                          : colorScheme.onSurfaceVariant,
-                    ),
-              ),
+            Text(
+              destination.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyle.caption2
+                  .of(context, emphasized: true)
+                  .copyWith(
+                    color: selected
+                        ? colorScheme.onSurface
+                        : colorScheme.onSurfaceVariant,
+                  ),
+            ),
           ],
         ),
       ),
