@@ -62,8 +62,8 @@ class _Destination extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  static const _box = Size(40, 34);
-  static const _radius = 10.0;
+  static const _box = Size(36, 37);
+  static const _radius = 9.0;
   static const _iconSize = 28.0;
   static const _motion = Duration(milliseconds: 300);
 
