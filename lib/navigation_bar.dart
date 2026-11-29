@@ -64,9 +64,9 @@ class _Destination extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  static const _indicator = Size(64, 28);
-  static const _iconSize = 22.0;
-  static const _gap = 2.0;
+  static const _indicator = Size(50, 28);
+  static const _iconSize = 24.0;
+  static const _gap = 1.5;
   static const _motion = Duration(milliseconds: 500);
 
   @override
