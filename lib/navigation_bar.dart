@@ -63,8 +63,9 @@ class _Destination extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  // Elliptical selection box: 45 wide x 40 tall.
-  static const _box = Size(45, 40);
+  // Elliptical selection box at the floating dock's resting lens ratio
+  // (four destinations: 64.83 x 45.06 lens, shown at 0.88 / 0.85 -> 57.05 x 38.3).
+  static const _box = Size(57, 38.3);
   static const _iconSize = 28.0;
   static const _motion = Duration(milliseconds: 300);
 
