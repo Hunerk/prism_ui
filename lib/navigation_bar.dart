@@ -73,15 +73,15 @@ class _Destination extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    // Same light blue as the original selection box (the floating dock lens).
+    // Selection box blue (floating dock lens hue), deeper than the lens tint.
     final secondary = Hct.fromInt(colorScheme.secondary.toARGB32());
     final ringColor = Color(
       Hct.from(
         secondary.hue,
-        secondary.chroma,
-        colorScheme.brightness == Brightness.dark ? 4.0 : 90.0,
+        secondary.chroma < 36.0 ? 36.0 : secondary.chroma,
+        colorScheme.brightness == Brightness.dark ? 60.0 : 70.0,
       ).toInt(),
-    ).withValues(alpha: 0.85);
+    );
     return Semantics(
       button: true,
       selected: selected,
