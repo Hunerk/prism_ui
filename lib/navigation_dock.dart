@@ -28,15 +28,11 @@ const double _barPadding = 3.72;
 const double _edgeMargin = 12;
 const double _shadowRoom = 8;
 const double _hitSlop = 8;
-const double _maxItemExtent = 59.578;
+const double _barWidth = 251;
 const double _minCell = 54;
 const double _titleRoom = 12;
 const double _crowdedOverlap = 8.25;
 const double _minFourLens = 78.12;
-const _fullWidthCount = 5;
-// The widest iPhone: five destinations fill its row, and a wider window
-// centers a bar as wide as that row.
-const double _widestPhone = 440;
 const double _iconSize = 22.51;
 const double _labelGap = 1;
 const double _labelInset = 2;
@@ -572,20 +568,14 @@ class NavigationDock extends StatelessWidget {
               Flexible(
                 child: _HitSlop(
                   child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: destinations.length >= _fullWidthCount
-                          ? _widestPhone - _edgeMargin * 2
-                          : destinations.length * _maxItemExtent +
-                                _barPadding * 4,
+                    constraints: const BoxConstraints(
+                      maxWidth: _barWidth,
                     ),
-                    child: SizedBox(
-                      // Four destinations use a tight width, not merely a
-                      // maximum: a loose cap lets the bar shrink-wrap and
-                      // makes a smaller maxWidth visually ineffective.
-                      width: destinations.length >= _fullWidthCount
-                          ? null
-                          : destinations.length * _maxItemExtent +
-                                _barPadding * 4,
+                    child: const SizedBox(
+                      // Apply the same tight width for every destination
+                      // count. The old five-item branch used width: null,
+                      // bypassing the requested width on the actual bar.
+                      width: _barWidth,
                       child: FloatingNavigationBar(
                         destinations: destinations,
                         selectedIndex: selectedIndex,
