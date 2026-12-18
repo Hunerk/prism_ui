@@ -31,8 +31,8 @@ const double _hitSlop = 8;
 const double _maxItemExtent = 86;
 const double _minCell = 54;
 const double _titleRoom = 12;
-const double _crowdedOverlap = 20;
-const double _minFourLens = 94;
+const double _crowdedOverlap = 8.25;
+const double _minFourLens = 78.12;
 const _fullWidthCount = 5;
 // The widest iPhone: five destinations fill its row, and a wider window
 // centers a bar as wide as that row.
