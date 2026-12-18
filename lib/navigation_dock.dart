@@ -28,7 +28,8 @@ const double _barPadding = 3.72;
 const double _edgeMargin = 12;
 const double _shadowRoom = 8;
 const double _hitSlop = 8;
-const double _barWidth = 251;
+const double _barWidth = 230;
+const double _maxItemExtent = 59.578;
 const double _minCell = 54;
 const double _titleRoom = 12;
 const double _crowdedOverlap = 8.25;
@@ -568,14 +569,19 @@ class NavigationDock extends StatelessWidget {
               Flexible(
                 child: _HitSlop(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: _barWidth,
+                    constraints: BoxConstraints(
+                      maxWidth: destinations.length >= 4
+                          ? _barWidth
+                          : destinations.length * _maxItemExtent +
+                                _barPadding * 4,
                     ),
                     child: SizedBox(
-                      // Apply the same tight width for every destination
-                      // count. The old five-item branch used width: null,
-                      // bypassing the requested width on the actual bar.
-                      width: _barWidth,
+                      // Keep the three-item startup dock compact. Four or
+                      // more destinations use the fixed maximum width.
+                      width: destinations.length >= 4
+                          ? _barWidth
+                          : destinations.length * _maxItemExtent +
+                                _barPadding * 4,
                       child: FloatingNavigationBar(
                         destinations: destinations,
                         selectedIndex: selectedIndex,
