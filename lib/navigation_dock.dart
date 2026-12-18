@@ -23,12 +23,12 @@ import 'package:flutter/widgets.dart';
 
 import 'liquid_glass.dart';
 
-const double _barHeight = 62;
-const double _barPadding = 4;
-const double _edgeMargin = 21;
+const double _barHeight = 52.5;
+const double _barPadding = 3.72;
+const double _edgeMargin = 12;
 const double _shadowRoom = 8;
 const double _hitSlop = 8;
-const double _maxItemExtent = 86;
+const double _maxItemExtent = 60.078;
 const double _minCell = 54;
 const double _titleRoom = 12;
 const double _crowdedOverlap = 8.25;
@@ -37,7 +37,7 @@ const _fullWidthCount = 5;
 // The widest iPhone: five destinations fill its row, and a wider window
 // centers a bar as wide as that row.
 const double _widestPhone = 440;
-const double _iconSize = 28;
+const double _iconSize = 22.51;
 const double _labelGap = 1;
 const double _labelInset = 2;
 const double _labelSize = 10;
@@ -526,11 +526,7 @@ class NavigationDock extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onSelected;
 
-  static double heightOf(BuildContext context) {
-    return _barHeight +
-        MediaQuery.textScalerOf(context).scale(_labelSize) -
-        _labelSize;
-  }
+  static double heightOf(BuildContext context) => _barHeight;
 
   /// Where each lens rests on a bar [barWidth] wide whose labels are
   /// [labelWidths] wide, from the bar's start edge.
@@ -1576,12 +1572,22 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
                       labelScale,
                       _minLabelSize / _labelSize,
                     );
-                    Rect lensRect() => layout.lensRect(
-                      position: _lens.value,
-                      stretch: _jelly.value,
-                      height: constraints.maxHeight,
-                      lift: _lift.value,
-                    );
+                    Rect lensRect() {
+                      final base = layout.lensRect(
+                        position: _lens.value,
+                        stretch: _jelly.value,
+                        height: constraints.maxHeight,
+                        lift: _lift.value,
+                      );
+                      final lift = _lift.value.clamp(0.0, 1.0);
+                      final widthScale = lerpDouble(0.88, 0.765, lift)!;
+                      final heightScale = lerpDouble(0.85, 0.765, lift)!;
+                      return Rect.fromCenter(
+                        center: base.center,
+                        width: base.width * widthScale,
+                        height: base.height * heightScale,
+                      );
+                    }
                     Widget items(_LensPart part) => Padding(
                       padding: EdgeInsets.symmetric(horizontal: layout.inset),
                       child: Row(
@@ -1871,29 +1877,13 @@ class _FloatingBarItemState extends State<_FloatingBarItem> {
           _labelInset,
           _contentLift,
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            GlyphIcon(
-              widget.destination.glyph,
-              size: _iconSize,
-              color: color,
-              fill: 1,
-            ),
-            const SizedBox(height: _labelGap),
-            SizedBox(
-              height: widget.labelHeight,
-              child: Center(
-                child: Text(
-                  widget.destination.label,
-                  maxLines: 1,
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
-                  style: widget.labelStyle?.copyWith(color: color),
-                ),
-              ),
-            ),
-          ],
+        child: Center(
+          child: GlyphIcon(
+            widget.destination.glyph,
+            size: _iconSize,
+            color: color,
+            fill: 1,
+          ),
         ),
       ),
     );
