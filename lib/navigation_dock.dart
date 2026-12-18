@@ -571,7 +571,7 @@ class NavigationDock extends StatelessWidget {
                     constraints: const BoxConstraints(
                       maxWidth: _barWidth,
                     ),
-                    child: const SizedBox(
+                    child: SizedBox(
                       // Apply the same tight width for every destination
                       // count. The old five-item branch used width: null,
                       // bypassing the requested width on the actual bar.
