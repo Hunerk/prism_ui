@@ -23,7 +23,7 @@ import 'package:flutter/widgets.dart';
 
 import 'liquid_glass.dart';
 
-const double _barHeight = 52.5;
+const double _barHeight = 50.5;
 const double _barPadding = 3.72;
 const double _edgeMargin = 12;
 const double _shadowRoom = 8;
@@ -578,10 +578,19 @@ class NavigationDock extends StatelessWidget {
                           : destinations.length * _maxItemExtent +
                                 _barPadding * 4,
                     ),
-                    child: FloatingNavigationBar(
-                      destinations: destinations,
-                      selectedIndex: selectedIndex,
-                      onSelected: onSelected,
+                    child: SizedBox(
+                      // Four destinations use a tight width, not merely a
+                      // maximum: a loose cap lets the bar shrink-wrap and
+                      // makes a smaller maxWidth visually ineffective.
+                      width: destinations.length >= _fullWidthCount
+                          ? null
+                          : destinations.length * _maxItemExtent +
+                                _barPadding * 4,
+                      child: FloatingNavigationBar(
+                        destinations: destinations,
+                        selectedIndex: selectedIndex,
+                        onSelected: onSelected,
+                      ),
                     ),
                   ),
                 ),
